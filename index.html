@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yèmi Soap - Savons naturels artisanaux pour toutes les beautés du monde">
+    <meta name="theme-color" content="#b8860b">
+    <title>Yèmi Soap - Savons Naturels Artisanaux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; }
+        body { font-family: 'Lato', sans-serif; background: #fdfbf7; color: #333; line-height: 1.6; }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.98); z-index: 50; border-bottom: 1px solid #e0e0e0; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .nav-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 900; color: #1a1a1a; }
+        .logo-circle { width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, #d4a574, #8b6f47); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 1.25rem; }
+        .btn-contact { background: #10b981; color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 50px; font-weight: bold; cursor: pointer; transition: all 0.3s; font-size: 0.95rem; }
+        .btn-contact:hover { background: #059669; transform: scale(1.05); }
+        
+        /* Sections */
+        section { padding: 3rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Hero */
+        .hero { margin-top: 4rem; background: linear-gradient(135deg, #fef3c7 0%, #ffffff 100%); }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.2; margin-bottom: 1.5rem; color: #1a1a1a; }
+        .hero .highlight { color: #b8860b; }
+        .hero p { font-size: 1.1rem; color: #555; margin-bottom: 2rem; line-height: 1.8; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: linear-gradient(135deg, #b8860b, #8b6f47); color: white; border: none; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; transition: all 0.3s; font-size: 1rem; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(184, 134, 11, 0.3); }
+        .btn-secondary { border: 2px solid #b8860b; color: #b8860b; background: white; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; font-size: 1rem; }
+        .btn-secondary:hover { background: #fef3c7; }
+        .hero-image img { max-width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        
+        /* Products Banner */
+        .products-banner { text-align: center; padding: 2rem; background: white; border-top: 3px solid #b8860b; border-bottom: 3px solid #b8860b; }
+        .products-banner img { max-height: 300px; width: 100%; object-fit: contain; }
+        
+        /* Products Section */
+        .products { background: linear-gradient(to bottom, #ffffff, #f9fafb); }
+        .section-title { font-size: 2.8rem; font-weight: 900; text-align: center; margin-bottom: 1rem; color: #1a1a1a; }
+        .section-subtitle { text-align: center; font-size: 1.1rem; color: #666; margin-bottom: 3rem; }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .product-card { background: white; border: 2px solid #e0e0e0; border-radius: 1rem; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+        .product-card:hover { border-color: #b8860b; box-shadow: 0 15px 35px rgba(0,0,0,0.1); transform: translateY(-5px); }
+        .product-image { height: 250px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-card:hover .product-image img { transform: scale(1.1); }
+        .product-content { padding: 1.5rem; }
+        .product-name { font-size: 1.3rem; font-weight: 900; color: #1a1a1a; margin-bottom: 0.5rem; }
+        .product-desc { font-size: 0.9rem; color: #666; margin-bottom: 1rem; }
+        .benefits { margin-bottom: 1rem; }
+        .benefit { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #555; margin-bottom: 0.5rem; }
+        .product-card button { width: 100%; padding: 0.8rem; background: #b8860b; color: white; border: none; border-radius: 0.5rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .product-card button:hover { background: #8b6f47; }
+        
+        /* CTA Box */
+        .cta-box { background: linear-gradient(135deg, #b8860b, #8b6f47); color: white; border-radius: 1.5rem; padding: 2.5rem; text-align: center; }
+        .cta-box h3 { font-size: 2rem; font-weight: 900; margin-bottom: 1rem; }
+        .cta-box p { font-size: 1rem; margin-bottom: 1.5rem; opacity: 0.95; }
+        .cta-box button { background: white; color: #b8860b; border: none; padding: 0.8rem 2rem; border-radius: 0.5rem; font-weight: bold; cursor: pointer; }
+        .cta-box button:hover { background: #f0f0f0; }
+        
+        /* Features */
+        .features { background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .feature { text-align: center; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .feature h4 { font-weight: bold; margin-bottom: 0.5rem; color: #1a1a1a; }
+        .feature p { font-size: 0.9rem; color: #666; }
+        
+        /* Testimonials */
+        .testimonials { background: #f9fafb; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .testimonial { background: white; border-radius: 1rem; padding: 1.5rem; border: 2px solid #e0e0e0; }
+        .stars { color: #fbbf24; margin-bottom: 1rem; font-size: 1.2rem; }
+        .testimonial p { font-style: italic; color: #555; margin-bottom: 1rem; }
+        .testimonial-author { font-weight: bold; color: #1a1a1a; }
+        
+        /* Formations */
+        .formations { background: white; }
+        .formations .container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .formations h2 { font-size: 2.2rem; font-weight: 900; color: #1a1a1a; margin-bottom: 1.5rem; }
+        .formations p { font-size: 1rem; color: #555; margin-bottom: 1.5rem; line-height: 1.8; }
+        .formation-item { background: #fef3c7; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #b8860b; margin-bottom: 1rem; }
+        .formation-item h4 { font-weight: bold; color: #1a1a1a; margin-bottom: 0.3rem; }
+        .formation-item p { font-size: 0.9rem; color: #666; }
+        .formations-image img { max-width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        
+        /* Final CTA */
+        .final-cta { background: linear-gradient(135deg, #b8860b, #8b6f47); color: white; text-align: center; }
+        .final-cta h2 { font-size: 2.8rem; font-weight: 900; margin-bottom: 1rem; }
+        .final-cta p { font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95; }
+        .final-cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .final-cta-buttons button { padding: 1rem 2rem; font-weight: bold; border: none; border-radius: 0.5rem; cursor: pointer; transition: all 0.3s; font-size: 1rem; }
+        .btn-white { background: white; color: #b8860b; }
+        .btn-white:hover { background: #f0f0f0; }
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+        .final-cta .phone { color: rgba(255,255,255,0.9); margin-top: 1.5rem; font-size: 1.1rem; }
+        
+        /* Footer */
+        footer { background: #1a1a1a; color: white; padding: 3rem 2rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+        .footer-section h4 { font-weight: bold; margin-bottom: 1rem; }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 0.5rem; }
+        .footer-section a, .footer-section button { color: #ccc; text-decoration: none; background: none; border: none; cursor: pointer; transition: color 0.3s; }
+        .footer-section a:hover, .footer-section button:hover { color: #fbbf24; }
+        .footer-bottom { border-top: 1px solid #333; padding-top: 1.5rem; text-align: center; color: #999; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .hero .container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2rem; }
+            .formations .container { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+            .products-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            nav { padding: 0.75rem 1rem; }
+            .logo { font-size: 1.2rem; }
+            .btn-contact { padding: 0.6rem 1rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <div class="logo-circle">Y</div>
+                <span>Yèmi Soap</span>
+            </div>
+            <button class="btn-contact" onclick="contactWhatsApp()">💬 Contacter</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div>
+                <h1>Des Savons <span class="highlight">100% Naturels</span> Pour <span class="highlight">Votre Peau</span></h1>
+                <p>Découvrez notre collection exclusive de savons artisanaux formulés spécialement pour chaque type de peau. Peau noire, caramel, métissée, blanche, jaune : trouvez votre match parfait.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="contactWhatsApp()">Commander Maintenant →</button>
+                    <button class="btn-secondary" onclick="scrollTo('products')">Découvrir</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/cheffe_savonniere-UxBVbCEYZRB8adWUD7dSPQ.webp" alt="Cheffe Savonnière" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Banner -->
+    <section class="products-banner">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663209989987/MXyTjZVaRsYdiRsA.jpg" alt="Collection Savons Yèmi" loading="lazy">
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Quel est Votre Type de Peau ?</h2>
+            <p class="section-subtitle">Chaque savon est formulé pour sublimer votre peau</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/savon_peau_noire-BjTkBU3GuN6RMz68Z3bryY.webp" alt="Peau Noire" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">Peau Noire</div>
+                        <div class="product-desc">Formulé pour sublimer et nourrir</div>
+                        <div class="benefits">
+                            <div class="benefit">❤️ Éclat naturel</div>
+                            <div class="benefit">❤️ Hydratation profonde</div>
+                            <div class="benefit">❤️ Teint unifié</div>
+                        </div>
+                        <button onclick="contactWhatsApp()">Commander</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/savon_peau_caramel-V2YBfEnwz2oq4DUXzLX75X.webp" alt="Peau Caramel" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">Peau Caramel</div>
+                        <div class="product-desc">Parfait pour sublimer votre carnation</div>
+                        <div class="benefits">
+                            <div class="benefit">❤️ Teint radieux</div>
+                            <div class="benefit">❤️ Douceur</div>
+                            <div class="benefit">❤️ Protection</div>
+                        </div>
+                        <button onclick="contactWhatsApp()">Commander</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/savon_peau_metissee-d5AH4xFH6L7ryjQWctjuSW.webp" alt="Peau Métissée" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">Peau Métissée</div>
+                        <div class="product-desc">Équilibre parfait pour votre peau</div>
+                        <div class="benefits">
+                            <div class="benefit">❤️ Équilibre</div>
+                            <div class="benefit">❤️ Luminosité</div>
+                            <div class="benefit">❤️ Confort</div>
+                        </div>
+                        <button onclick="contactWhatsApp()">Commander</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/savon_peau_blanche-53jLMBmBqZ6EgsAUn7C3oY.webp" alt="Peau Blanche" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">Peau Blanche</div>
+                        <div class="product-desc">Soin délicat et nourrissant</div>
+                        <div class="benefits">
+                            <div class="benefit">❤️ Douceur extrême</div>
+                            <div class="benefit">❤️ Hydratation</div>
+                            <div class="benefit">❤️ Apaisement</div>
+                        </div>
+                        <button onclick="contactWhatsApp()">Commander</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/savon_peau_jaune-Ux7FgZtvatEhz5wuSt2Er3.webp" alt="Peau Jaune" loading="lazy">
+                    </div>
+                    <div class="product-content">
+                        <div class="product-name">Peau Jaune</div>
+                        <div class="product-desc">Revitalisant pour votre carnation</div>
+                        <div class="benefits">
+                            <div class="benefit">❤️ Énergie</div>
+                            <div class="benefit">❤️ Fraîcheur</div>
+                            <div class="benefit">❤️ Luminosité</div>
+                        </div>
+                        <button onclick="contactWhatsApp()">Commander</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <h3>Pas Sûr de Votre Type ?</h3>
+                <p>Nos experts vous aideront à trouver le savon parfait pour votre peau</p>
+                <button onclick="contactWhatsApp()">Consulter un Expert</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h4>100% Naturel</h4>
+                    <p>Sans chimie, sans compromis</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Dermatologiquement Testé</h4>
+                    <p>Adapté à tous les types</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">❤️</div>
+                    <h4>Artisanal</h4>
+                    <p>Fait à la main avec passion</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⭐</div>
+                    <h4>Résultats Garantis</h4>
+                    <p>Ou remboursé 100%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Aimé par Nos Clientes</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Enfin un savon pensé pour ma peau ! Résultats visibles en 2 semaines."</p>
+                    <div class="testimonial-author">Amara D.</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"La qualité est exceptionnelle. Je n'utilise que ça maintenant."</p>
+                    <div class="testimonial-author">Sophie M.</div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Savons artisanaux de luxe. Vraiment recommandé !"</p>
+                    <div class="testimonial-author">Zainab H.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations -->
+    <section class="formations">
+        <div class="container">
+            <div>
+                <h2>Apprenez la Saponification</h2>
+                <p>Formations exclusives avec notre cheffe savonnière. Du débutant au professionnel.</p>
+                <div class="formation-item">
+                    <h4>Formation Débutant</h4>
+                    <p>Bases de la saponification naturelle</p>
+                </div>
+                <div class="formation-item">
+                    <h4>Formation Avancée</h4>
+                    <p>Techniques professionnelles</p>
+                </div>
+                <button class="btn-primary" onclick="contactWhatsApp()" style="margin-top: 1rem; width: auto;">Réserver une Formation</button>
+            </div>
+            <div class="formations-image">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663209989987/R5TY3pDEsRNZrkKTmH7Y2h/cheffe_savonniere-UxBVbCEYZRB8adWUD7dSPQ.webp" alt="Formation" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Prêt à Transformer Votre Peau ?</h2>
+            <p>Rejoignez des milliers de femmes satisfaites. Commandez dès maintenant.</p>
+            <div class="final-cta-buttons">
+                <button class="btn-white" onclick="contactWhatsApp()">💬 Commander sur WhatsApp</button>
+                <button class="btn-outline" onclick="contactWhatsApp()">Poser une Question</button>
+            </div>
+            <div class="phone">+229 58 17 28 99</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Yèmi Soap</h4>
+                <p>Savons naturels artisanaux pour toutes les beautés.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Produits</h4>
+                <ul>
+                    <li><button onclick="contactWhatsApp()">Nos Savons</button></li>
+                    <li><button onclick="contactWhatsApp()">Collections</button></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Formations</h4>
+                <ul>
+                    <li><button onclick="contactWhatsApp()">Nos Formations</button></li>
+                    <li><button onclick="contactWhatsApp()">Calendrier</button></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><button onclick="contactWhatsApp()">WhatsApp</button></li>
+                    <li>+229 58 17 28 99</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Yèmi Soap. Tous droits réservés. | Savons Naturels Artisanaux</p>
+        </div>
+    </footer>
+
+    <script>
+        function contactWhatsApp() {
+            window.open('https://wa.me/22958172899', '_blank');
+        }
+        function scrollTo(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
